@@ -39,6 +39,9 @@ CREATE TABLE IF NOT EXISTS SKYPOINTS.RAW.MEMBER_LANDING (
     source_file            STRING,
     source_line_number      INT,
     raw_record              STRING, -- full original raw line/row, for audit
+    row_error                STRING, -- set when a row is structurally broken
+                                    -- (e.g. wrong field count for the flat
+                                    -- file's header) -- NULL otherwise
     ingested_at             TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
 );
 
