@@ -37,12 +37,17 @@ def test_parse_ind_carries_member_type():
 
 def test_parse_flatfile_reads_header_driven_columns():
     rows = list(parse_flatfile(DATA / "flatfile" / "sample_feed_20240115.txt"))
-    assert len(rows) == 6
-    elena_rows = [r for r in rows if r.member_name == "Elena"]
-    assert len(elena_rows) == 2
-    assert elena_rows[0].country == "USA"
-    assert elena_rows[1].country == "AU"
+    assert len(rows) == 5
+    elena = next(r for r in rows if r.member_name == "Elena")
+    assert elena.country == "USA"
     assert all(r.row_error is None for r in rows)
+
+
+def test_parse_flatfile_later_feed_shows_elena_moved_to_au():
+    rows = list(parse_flatfile(DATA / "flatfile" / "sample_feed_20250601.txt"))
+    assert len(rows) == 1
+    assert rows[0].member_name == "Elena"
+    assert rows[0].country == "AU"
 
 
 def test_parse_flatfile_flags_column_count_mismatch(tmp_path):
